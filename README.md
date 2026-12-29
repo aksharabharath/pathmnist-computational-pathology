@@ -34,7 +34,7 @@ I am using **PathMNIST** from MedMNIST. It contains 28 x 28 color images of colo
 - [x] Repository setup
 - [x] Download and check PathMNIST
 - [x] Exploratory data analysis
-- [ ] Baseline CNN
+- [x] Baseline CNN
 - [ ] Stronger model and augmentation
 - [ ] Calibration and error analysis
 - [ ] Grad-CAM examples
@@ -46,6 +46,19 @@ I am using **PathMNIST** from MedMNIST. It contains 28 x 28 color images of colo
 The train/validation classes are somewhat imbalanced, but the bigger issue is that the test set has a different class distribution. The MedMNIST description says the test set comes from a different clinical center, so I need to report per-class results and not just overall accuracy.
 
 See `notebooks/01_explore_pathmnist.ipynb` for the first look at the data.
+
+## Baseline result
+
+I trained a small three-layer CNN from scratch for 5 epochs. The best validation accuracy was at epoch 4:
+
+- Validation accuracy: 70.9%
+- Validation macro F1: 0.697
+- Test accuracy: 74.6%
+- Test macro F1: 0.671
+
+Test accuracy was higher than validation accuracy, but test macro F1 was lower. The test set has a different class distribution, so I think the overall accuracy is hiding some weak classes. `debris` was the worst class (test F1 0.208), and `cancer-associated stroma` also did poorly (test F1 0.413).
+
+The code is in `src/train_baseline.py`, the saved numbers are in `reports/baseline_metrics.json`, and the plots are in `notebooks/02_baseline_cnn.ipynb`.
 
 ## Repository layout
 
@@ -71,6 +84,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_pathmnist.py
+python src/train_baseline.py --epochs 5
 ```
 
 ## Limitations
