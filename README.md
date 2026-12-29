@@ -33,14 +33,20 @@ I am using **PathMNIST** from MedMNIST. It contains 28 x 28 color images of colo
 ## Progress
 
 - [x] Repository setup
-- [ ] Download and check PathMNIST
-- [ ] Exploratory data analysis
+- [x] Download and check PathMNIST
+- [x] Exploratory data analysis
 - [ ] Baseline CNN
 - [ ] Stronger model and augmentation
 - [ ] Calibration and error analysis
 - [ ] Grad-CAM examples
 - [ ] Robustness tests
 - [ ] Final report
+
+## What I have found so far
+
+The train/validation classes are somewhat imbalanced, but the bigger issue is that the test set has a different class distribution. The MedMNIST description says the test set comes from a different clinical center, so I need to report per-class results and not just overall accuracy.
+
+See `notebooks/01_explore_pathmnist.ipynb` for the first look at the data.
 
 ## Repository layout
 
