@@ -98,6 +98,7 @@ pip install -r requirements.txt
 python scripts/download_pathmnist.py
 python src/train_baseline.py --epochs 5
 python src/train_augmented.py --epochs 5
+python src/train_stronger.py --epochs 5
 ```
 
 ## Limitations
