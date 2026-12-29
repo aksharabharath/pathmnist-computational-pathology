@@ -2,7 +2,6 @@
 
 This is my first project in computational pathology. I am using PathMNIST to learn how to train an image classifier on histology images and, more importantly, how to tell whether the model is actually working.
 
-I am a high school student, so I am treating this as a learning project. I want to understand each step instead of only chasing the highest accuracy.
 
 ## What I want to find out
 
