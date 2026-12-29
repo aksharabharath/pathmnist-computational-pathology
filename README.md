@@ -35,7 +35,8 @@ I am using **PathMNIST** from MedMNIST. It contains 28 x 28 color images of colo
 - [x] Download and check PathMNIST
 - [x] Exploratory data analysis
 - [x] Baseline CNN
-- [ ] Stronger model and augmentation
+- [x] Simple augmentation
+- [ ] Slightly stronger model
 - [ ] Calibration and error analysis
 - [ ] Grad-CAM examples
 - [ ] Robustness tests
@@ -59,6 +60,17 @@ I trained a small three-layer CNN from scratch for 5 epochs. The best validation
 Test accuracy was higher than validation accuracy, but test macro F1 was lower. The test set has a different class distribution, so I think the overall accuracy is hiding some weak classes. `debris` was the worst class (test F1 0.208), and `cancer-associated stroma` also did poorly (test F1 0.413).
 
 The code is in `src/train_baseline.py`, the saved numbers are in `reports/baseline_metrics.json`, and the plots are in `notebooks/02_baseline_cnn.ipynb`.
+
+## Augmentation result
+
+I tried random horizontal flips, vertical flips, and 90-degree rotations during training, using the same model and settings as the baseline.
+
+- Validation accuracy: 72.1% (baseline 70.9%)
+- Validation macro F1: 0.712 (baseline 0.697)
+- Test accuracy: 73.5% (baseline 74.6%)
+- Test macro F1: 0.681 (baseline 0.671)
+
+This was mixed. Test macro F1 improved and 7 of 9 classes got better, including `debris` and `cancer-associated stroma`. But test accuracy went down, and `adipose` and `smooth muscle` became more confused. I am only using one seed, so I do not want to call this a clear win yet. The comparison is in `notebooks/03_augmentation.ipynb`.
 
 ## Repository layout
 
@@ -85,6 +97,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_pathmnist.py
 python src/train_baseline.py --epochs 5
+python src/train_augmented.py --epochs 5
 ```
 
 ## Limitations
