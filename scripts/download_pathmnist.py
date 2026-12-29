@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 URL = "https://zenodo.org/records/10519652/files/pathmnist.npz"
-EXPECTED_MD5 = "4c68d696b2795d1cad7b0d6710b00468"
+EXPECTED_MD5 = "a8b06965200029087d5bd730944a56c1"
 
 
 def md5sum(path: Path) -> str:
