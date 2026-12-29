@@ -33,3 +33,6 @@ data/processed/
 # Reports and local outputs
 *.log
 *.tmp
+
+# Keep small result tables, but not raw datasets
+!reports/*.csv

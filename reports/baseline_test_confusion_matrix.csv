@@ -1,0 +1,10 @@
+actual \ predicted,adipose,background,debris,lymphocytes,mucus,smooth muscle,normal colon mucosa,cancer-associated stroma,colorectal adenocarcinoma epithelium
+adipose,1219,11,1,0,3,92,10,0,2
+background,0,847,0,0,0,0,0,0,0
+debris,1,8,72,0,0,227,0,26,5
+lymphocytes,0,0,7,441,0,8,165,0,13
+mucus,131,46,0,18,771,3,15,1,50
+smooth muscle,55,0,100,0,0,403,1,6,27
+normal colon mucosa,1,0,31,31,4,17,490,6,161
+cancer-associated stroma,0,6,111,4,1,100,20,123,56
+colorectal adenocarcinoma epithelium,8,1,32,5,1,5,177,12,992
