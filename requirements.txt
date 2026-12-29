@@ -1,0 +1,16 @@
+# Core data and ML
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+
+# Medical image datasets and deep learning
+medmnist
+torch
+torchvision
+
+# Interactive analysis
+jupyterlab
+ipykernel

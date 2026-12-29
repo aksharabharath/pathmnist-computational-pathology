@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data and model artifacts
+data/raw/
+data/processed/
+*.csv
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.parquet
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Reports and local outputs
+*.log
+*.tmp
