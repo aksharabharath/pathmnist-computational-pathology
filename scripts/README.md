@@ -1,5 +1,3 @@
 # Scripts
 
-Reproducible command-line helpers and download instructions will live here.
-
-Do not commit raw data or model checkpoints.
+- `download_pathmnist.py` downloads PathMNIST into `data/raw/` and checks its MD5 hash.
