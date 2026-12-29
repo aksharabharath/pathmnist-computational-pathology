@@ -5,7 +5,7 @@
 - [x] Explore class balance and sample images
 - [x] Train a small CNN baseline
 - [x] Try simple flips and rotations
-- [ ] Try a slightly stronger model
+- [x] Try a slightly stronger model
 - [ ] Check accuracy, macro-F1, AUROC, and calibration
 - [ ] Make Grad-CAM or saliency examples
 - [ ] Test blur, noise, and color shifts

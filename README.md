@@ -36,8 +36,8 @@ I am using **PathMNIST** from MedMNIST. It contains 28 x 28 color images of colo
 - [x] Exploratory data analysis
 - [x] Baseline CNN
 - [x] Simple augmentation
-- [ ] Slightly stronger model
-- [ ] Calibration and error analysis
+- [x] Slightly stronger model
+- [x] Calibration and error analysis
 - [ ] Grad-CAM examples
 - [ ] Robustness tests
 - [ ] Final report
@@ -71,6 +71,28 @@ I tried random horizontal flips, vertical flips, and 90-degree rotations during 
 - Test macro F1: 0.681 (baseline 0.671)
 
 This was mixed. Test macro F1 improved and 7 of 9 classes got better, including `debris` and `cancer-associated stroma`. But test accuracy went down, and `adipose` and `smooth muscle` became more confused. I am only using one seed, so I do not want to call this a clear win yet. The comparison is in `notebooks/03_augmentation.ipynb`.
+
+## Stronger CNN result
+
+I tried a slightly stronger model: channels 32 -> 64 -> 128, BatchNorm after each convolution, and a small dropout (0.3) before the classifier. I kept the same preprocessing, the same flips and 90-degree rotations, and the same optimizer settings as the earlier runs. The best validation accuracy was at epoch 2:
+
+- Validation accuracy: 84.5% (augmented 72.1%)
+- Validation macro F1: 0.833 (augmented 0.712)
+- Test accuracy: 74.4% (augmented 73.5%)
+- Test macro F1: 0.694 (augmented 0.681)
+
+The validation scores jumped a lot, but the test scores only improved a little. On test, `mucus` got much worse (F1 0.393, down from 0.893 in the augmented run), and `normal colon mucosa` and `background` also went down. `debris` (0.639), `smooth muscle` (0.790), `adipose` (0.870), and `lymphocytes` (0.934) got better. Validation also got unstable after epoch 2: accuracy dropped to 56.4% at epoch 3 and 63.2% at epoch 5 even though training accuracy kept rising. So this is not a clear win yet either. The code is in `src/train_stronger.py` and the saved numbers are in `reports/stronger_metrics.json`.
+
+## Calibration and error analysis
+
+Accuracy does not tell me whether the model's confidence is honest. A model is calibrated if, when it says it is 80% sure, it is right about 80% of the time. I used the saved validation and test probabilities from the stronger CNN (best epoch 2) to check this. The notebook is `notebooks/04_calibration_and_errors.ipynb` and the plots are `figures/04_reliability_curves.png`, `figures/04_confidence_histogram.png`, and `figures/04_per_class_error.png`.
+
+- Validation: accuracy 84.5%, mean confidence 85.7%, ECE 0.015, Brier score 0.223. On validation the model is well calibrated.
+- Test: accuracy 74.4%, mean confidence 85.6%, ECE 0.113, Brier score 0.396. On test the model is overconfident by about 11 points on average.
+- High-confidence predictions (confidence at least 0.9) were wrong 2.6% of the time on validation and 12.2% of the time on test, even though about 60% of predictions are that confident in both splits.
+- Most test errors come from `mucus` (73.2% error rate, 41% of all test errors), `normal colon mucosa` (69.2%), and `cancer-associated stroma` (55.3%). Together they are 82% of all test errors, and the model is most overconfident on exactly these classes.
+
+This is only one seed, and I have not tried temperature scaling or AUROC yet. Next I want to try temperature scaling on validation to see if it lowers the test ECE, and make Grad-CAM examples.
 
 ## Repository layout
 
