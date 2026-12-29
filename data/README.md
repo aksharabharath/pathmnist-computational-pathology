@@ -1,8 +1,12 @@
 # Data
 
-This project uses **PathMNIST** from MedMNIST.
+The data comes from **PathMNIST**, which is part of the MedMNIST collection.
 
-- Do not commit the raw dataset.
-- Download it with the official `medmnist` package or from the MedMNIST project.
-- Record the dataset version, split, and any preprocessing choices in the experiment notebook.
-- Review the dataset's license and citation requirements before sharing images or derived artifacts.
+- Dataset page: https://medmnist.com/
+- File used here: `pathmnist.npz` (205 MB)
+- Source: https://zenodo.org/records/10519652/files/pathmnist.npz
+- MD5: `4c68d696b2795d1cad7b0d6710b00468`
+
+The raw file is not stored in this repository. Run `python scripts/download_pathmnist.py` from the project root. The script puts the file in `data/raw/` and checks its MD5 hash.
+
+I need to check the dataset license and citation before reposting images or derived data.

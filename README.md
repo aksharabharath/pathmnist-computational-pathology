@@ -1,40 +1,46 @@
-# PathMNIST: Computational Pathology Imaging Pipeline
+# PathMNIST Project
 
-Independent computational-pathology project exploring medical image classification on colorectal histology patches.
+This is my first project in computational pathology. I am using PathMNIST to learn how to train an image classifier on histology images and, more importantly, how to tell whether the model is actually working.
 
-**Status:** Repository scaffolded. Baseline models, evaluation, and results will be added in subsequent commits.
+I am a high school student, so I am treating this as a learning project. I want to understand each step instead of only chasing the highest accuracy.
 
-## Research question
+## What I want to find out
 
-Can a compact CNN or transfer-learning pipeline classify colorectal histology patches reliably across nine tissue classes, and where does it fail under class imbalance, staining variation, and common image corruptions?
+Can a small CNN classify colorectal histology patches into the nine PathMNIST classes, and where does it make mistakes?
+
+I also want to see what happens when the images are blurry, noisy, or have different colors. Medical images can look different depending on the scanner, stain, or lab, so a model that only works on one clean dataset might not be very useful.
 
 ## Dataset
 
-**PathMNIST** from the MedMNIST collection: colorectal cancer histology patches with nine tissue classes.
+I am using **PathMNIST** from MedMNIST. It contains 28 x 28 color images of colorectal cancer histology patches.
 
-- Dataset documentation: https://medmnist.com/
-- The raw dataset is **not** committed to this repository.
-- Download through the official `medmnist` Python package or the MedMNIST project page.
-- Check the dataset's license and citation requirements before redistributing images.
+- Dataset page: https://medmnist.com/
+- The data file is large, so I am not uploading it to GitHub.
+- I download it with `scripts/download_pathmnist.py` and keep it in `data/raw/`.
+- I need to check the MedMNIST/PathMNIST license and citation before sharing any images or derived figures.
 
-## Planned experiments
+## Plan
 
-1. **Exploratory data analysis:** class balance, image examples, pixel statistics.
-2. **Baseline:** small CNN trained from scratch.
-3. **Improved model:** transfer learning or a deeper CNN with augmentation.
-4. **Evaluation:** accuracy, macro-F1, one-vs-rest AUROC, confusion matrix, and calibration.
-5. **Explainability:** Grad-CAM or saliency examples for correct and incorrect predictions.
-6. **Robustness:** evaluate under blur, noise, contrast changes, and color shifts.
-7. **Error analysis:** identify systematic confusions and discuss dataset limitations.
+1. Download the data and check that the file is valid.
+2. Look at the class distribution and some example images.
+3. Train a small CNN as a baseline.
+4. Try augmentation and a slightly stronger model.
+5. Evaluate accuracy, macro-F1, AUROC, and calibration.
+6. Make Grad-CAM or saliency examples to see what the model looks at.
+7. Test the model on blurry, noisy, and color-shifted images.
+8. Write down what I learned and what I would do next.
 
-## Evaluation metrics
+## Progress
 
-- Accuracy and macro-F1
-- One-vs-rest AUROC
-- Confusion matrix
-- Expected calibration error and reliability curve
-- Class-wise error rates
-- Performance degradation under corruption
+- [x] Repository setup
+- [ ] Download and check PathMNIST
+- [ ] Exploratory data analysis
+- [ ] Baseline CNN
+- [ ] Stronger model and augmentation
+- [ ] Calibration and error analysis
+- [ ] Grad-CAM examples
+- [ ] Robustness tests
+- [ ] Final report
 
 ## Repository layout
 
@@ -43,27 +49,25 @@ pathmnist-computational-pathology/
 ├── README.md
 ├── ROADMAP.md
 ├── requirements.txt
-├── data/                 # Data documentation only; raw data ignored
-├── notebooks/            # Numbered analysis notebooks
-├── src/                  # Reusable Python modules
-├── scripts/              # Download and reproducibility helpers
-├── figures/              # Selected figures for reports
-└── reports/              # Technical brief and results notes
+├── data/                 # data notes; raw files are ignored by git
+├── notebooks/            # my analysis notebooks
+├── src/                  # reusable code
+├── scripts/              # download and helper scripts
+├── figures/              # selected plots for the report
+└── reports/              # short write-ups
 ```
 
-## Reproducibility
+## Running it
+
+I used Python 3.12 with the packages in `requirements.txt`.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python scripts/download_pathmnist.py
 ```
 
-Raw data and trained weights are intentionally excluded from Git. The final README will include exact download and run instructions.
+## Limitations
 
-## Limitations and responsible use
-
-- This is an educational computational-pathology project, not a clinical diagnostic system.
-- Histology datasets may contain staining, site, and acquisition biases.
-- Performance on held-out patches does not establish clinical validity or fairness.
-- Do not use this repository to make medical decisions.
+This is a classroom-style project, not a clinical tool. PathMNIST is a benchmark dataset, and good results on it do not mean a model would work in a hospital. The dataset may also have biases from how the images were collected. I will try to keep those limitations in mind when I interpret my results.
