@@ -1,6 +1,6 @@
 # Notebooks
 
-I will add notebooks in the order I work on the project.
+I added notebooks in the order I worked on the project:
 
 1. `01_explore_pathmnist.ipynb` - class counts, sample images, and basic checks
 2. `02_baseline_cnn.ipynb` - first CNN baseline

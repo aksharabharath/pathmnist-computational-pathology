@@ -21,8 +21,9 @@ preprocessing (uint8 / 255.0), and the result is clipped to [0, 1]:
 For each condition I report accuracy and macro F1. I also save the mean
 confidence and the confusion matrix so I can look closer later.
 
-Run from the project root (this environment has torch, numpy, and PIL):
-    /opt/anaconda3/envs/synthstrip/bin/python src/robustness.py
+Run this from the project root with the project's Python environment (the one
+with torch, numpy, and Pillow installed):
+    python src/robustness.py
 
 Outputs:
     reports/robustness_metrics.json

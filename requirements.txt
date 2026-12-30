@@ -1,16 +1,27 @@
-# Core data and ML
-numpy
-pandas
-scikit-learn
-matplotlib
-seaborn
-tqdm
+# Tested with Python 3.12.
+#
+# I used two Python environments while working on this project:
+#   - Torch scripts (training, Grad-CAM, robustness): Python 3.12.16,
+#     torch 2.15.0, numpy 2.5.5, pillow 13.0.0
+#   - Notebooks and src/plot_robustness.py: Python 3.12.4, numpy 1.26.4,
+#     pandas 2.2.2, matplotlib 3.8.4, pillow 10.3.0, jupyterlab 4.0.11,
+#     ipykernel 6.28.0
+#
+# The pins below are the notebook environment plus torch, so one Python 3.12
+# environment should be able to run everything.
 
-# Medical image datasets and deep learning
-medmnist
-torch
-torchvision
+# Deep learning (CPU is enough)
+torch==2.15.0
 
-# Interactive analysis
-jupyterlab
-ipykernel
+# Data, images, and plotting
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.8.4
+pillow==10.3.0
+
+# Notebooks
+jupyterlab==4.0.11
+ipykernel==6.28.0
+
+# Tests
+pytest==7.4.4

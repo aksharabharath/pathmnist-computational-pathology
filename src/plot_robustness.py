@@ -1,12 +1,11 @@
 """Draw the summary figure for the robustness tests.
 
-The robustness script runs in the torch environment, which does not have
-matplotlib. This small plotting script uses the base Python environment, which
-does have matplotlib. It only reads reports/robustness_metrics.json and saves
-figures/06_robustness.png. Nothing is re-trained or re-evaluated here.
+This small plotting script only needs matplotlib. It reads
+reports/robustness_metrics.json and saves figures/06_robustness.png. Nothing is
+re-trained or re-evaluated here.
 
 Run from the project root:
-    /opt/anaconda3/bin/python src/plot_robustness.py
+    python src/plot_robustness.py
 """
 
 from __future__ import annotations

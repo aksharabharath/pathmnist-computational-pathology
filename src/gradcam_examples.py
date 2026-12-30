@@ -5,9 +5,9 @@ class it predicted. I load a few test images, compute a Grad-CAM heat map from
 the last convolution feature map, and save one composite figure that shows the
 original image next to the Grad-CAM overlay.
 
-I used the torch environment for this script because the notebook environment
-does not have torch. Run from the project root:
-    /opt/anaconda3/envs/synthstrip/bin/python src/gradcam_examples.py
+Run this from the project root with the project's Python environment (the one
+with torch installed):
+    python src/gradcam_examples.py
 
 Outputs:
     figures/05_gradcam_examples.png
