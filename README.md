@@ -154,7 +154,3 @@ python src/train_stronger.py --epochs 5
 python src/robustness.py
 python src/plot_robustness.py
 ```
-
-## Limitations
-
-This is a classroom-style project, not a clinical tool. PathMNIST is a benchmark dataset, and good results on it do not mean a model would work in a hospital. The dataset may also have biases from how the images were collected. I will try to keep those limitations in mind when I interpret my results.
