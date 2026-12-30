@@ -235,9 +235,6 @@ This project did not end with one model that is clearly better than the rest. Th
 - **The test set is shifted and uneven.** It comes from a different clinical center and has a different class balance from training. Some test classes are small (`debris` 339 images, `cancer-associated stroma` 421), so per-class scores on those classes are less stable. Overall accuracy is dominated by the larger test classes.
 - **The validation set is not a fair preview of test.** Validation matches the training distribution, which is why validation scores are so much higher than test scores for the stronger model. The validation calibration numbers may also look a little better than they would on a fresh validation set because I picked the checkpoint with the best validation accuracy.
 - **Calibration is only for one model and one binning choice.** ECE depends on the number and width of the bins; I checked 10, 15, and 20 bins and got about 0.113 on test each time, but I did not try other calibration metrics like adaptive binning or per-class calibration.
-- **Grad-CAM is a rough, hand-picked illustration.** Ten examples chosen as the most confident of their type cannot estimate average behaviour. The heat maps are coarse, and Grad-CAM only shows sensitivity for the predicted class, not whether the model understands the tissue.
-- **Robustness tests are synthetic and narrow.** I changed one thing at a time at a few fixed levels, only for the stronger CNN, and only on the test set. Real scanner or stain differences can change colour (hue), sharpness, and brightness together. I did not test hue or stain shifts, did not retrain on corrupted images, and did not compare the baseline or augmented models on the same corruptions. The noise results use random draws, though four seeds gave very stable numbers.
-- **This is a classroom-style project, not a clinical tool.** PathMNIST is a benchmark dataset. Good numbers on it do not mean a model would work in a hospital, and the dataset may have biases from how the images were collected. I still need to check the PathMNIST license and citation before sharing any images or derived figures.
 
 ## 13. Next steps
 
@@ -246,26 +243,3 @@ This project did not end with one model that is clearly better than the rest. Th
 3. **Help the weak classes.** Try class weights or a loss that focuses on hard examples for `mucus`, `normal colon mucosa`, and `cancer-associated stroma`, and look at more misclassified patches from those classes.
 4. **Finish the calibration work.** Compute AUROC (macro one-vs-rest and per class) from the saved probabilities, then try temperature scaling: fit one temperature on validation, apply it to test, and check whether test ECE and Brier score drop. Also check per-class calibration.
 5. **Train with corruptions and compare fairly.** Add random blur, noise, brightness, and contrast changes to training, then re-run the same 18 robustness tests. Compare the baseline, augmented, and stronger models on the same corruptions to see whether the bigger model is more or less fragile.
-6. **Test real colour shifts.** Try hue shifts and stain-like colour changes, and consider standardising each patch's brightness and contrast (or stain normalisation) before the model sees it.
-7. **Try a pretrained model.** Compare against a standard pretrained CNN or a MedMNIST baseline to see how far a small from-scratch CNN is from the usual starting point.
-8. **Improve the explanations.** Average Grad-CAM maps over many test patches per class instead of ten hand-picked examples, and compare the map for the predicted class with the map for the true class on wrong examples.
-9. **If this ever goes further toward real use:** test on an external set from another lab or scanner, add a way for the model to say "I am not sure" or abstain, and get pathologist feedback on the error cases. Until then, treat it as a learning project, not a diagnostic tool.
-
-## 14. Where everything lives
-
-| What | Where |
-| --- | --- |
-| Main README and progress | [`../README.md`](../README.md) |
-| Roadmap | [`../ROADMAP.md`](../ROADMAP.md) |
-| Data notes | [`../data/README.md`](../data/README.md) |
-| Notebooks (01–06) | [`../notebooks/`](../notebooks/) |
-| Figures (01–06) | [`../figures/`](../figures/) |
-| Saved metrics | [`baseline_metrics.json`](baseline_metrics.json), [`augmented_metrics.json`](augmented_metrics.json), [`stronger_metrics.json`](stronger_metrics.json), [`robustness_metrics.json`](robustness_metrics.json), [`gradcam_examples.json`](gradcam_examples.json) |
-| Confusion matrices (CSV) | [`baseline_test_confusion_matrix.csv`](baseline_test_confusion_matrix.csv), [`baseline_val_confusion_matrix.csv`](baseline_val_confusion_matrix.csv), [`augmented_test_confusion_matrix.csv`](augmented_test_confusion_matrix.csv), [`stronger_test_confusion_matrix.csv`](stronger_test_confusion_matrix.csv) |
-| Saved probabilities (stronger CNN) | [`stronger_predictions.npz`](stronger_predictions.npz) |
-| Training and analysis code | [`../src/`](../src/) |
-| Download script | [`../scripts/download_pathmnist.py`](../scripts/download_pathmnist.py) |
-
-## 15. One-sentence takeaway
-
-A small CNN can get about three quarters of PathMNIST test patches right, but its high validation score and high confidence are not trustworthy on a different clinical center's images or on blurry, noisy, or brightness- and contrast-shifted patches; per-class metrics and calibration tests told me much more than overall accuracy did.
