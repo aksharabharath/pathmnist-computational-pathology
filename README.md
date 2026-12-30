@@ -38,7 +38,7 @@ I am using **PathMNIST** from MedMNIST. It contains 28 x 28 color images of colo
 - [x] Simple augmentation
 - [x] Slightly stronger model
 - [x] Calibration and error analysis
-- [ ] Grad-CAM examples
+- [x] Grad-CAM examples
 - [ ] Robustness tests
 - [ ] Final report
 
@@ -93,6 +93,17 @@ Accuracy does not tell me whether the model's confidence is honest. A model is c
 - Most test errors come from `mucus` (73.2% error rate, 41% of all test errors), `normal colon mucosa` (69.2%), and `cancer-associated stroma` (55.3%). Together they are 82% of all test errors, and the model is most overconfident on exactly these classes.
 
 This is only one seed, and I have not tried temperature scaling or AUROC yet. Next I want to try temperature scaling on validation to see if it lowers the test ECE, and make Grad-CAM examples.
+
+## Grad-CAM examples
+
+I used Grad-CAM to see which parts of a test patch pushed the stronger CNN toward its predicted class. The code is in `src/gradcam_examples.py`, the figure is `figures/05_gradcam_examples.png`, the example list is `reports/gradcam_examples.json`, and the notebook is `notebooks/05_gradcam.ipynb`.
+
+- I showed five correct and five wrong test examples. I picked them on purpose as the most confident examples of their type, so they are not a random sample.
+- The heat maps are coarse (7 x 7 stretched to 28 x 28) and often cover a large part of the patch: on average about 70% of pixels are above half of the maximum heat. Grad-CAM shows roughly where the model looked, not exactly which feature it used.
+- For patches with clear structure the hot area often sits on something sensible: the dark strand in `adipose`, the dark blob in `background`, the dense dots in `lymphocytes`, and the gland-like tissue in `colorectal adenocarcinoma epithelium`. For `debris` the map is mostly one big blob.
+- The wrong examples look similar to the correct ones and were all high confidence (87% to 100%). For `normal colon mucosa` predicted as `colorectal adenocarcinoma epithelium` the hot area is on the gland-like ring, which might explain the confusion. For `mucus` predicted as `background` or `adipose` the hot area is on the pale, empty-looking parts of the patch.
+
+This is only ten hand-picked examples, so I cannot use them to prove why the model fails on `mucus` or `normal colon mucosa`. Next I want to test the model on blurry, noisy, and color-shifted images.
 
 ## Repository layout
 
