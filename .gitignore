@@ -34,5 +34,6 @@ data/processed/
 *.log
 *.tmp
 
-# Keep small result tables, but not raw datasets
+# Keep small result tables and saved predictions, but not raw datasets or checkpoints
 !reports/*.csv
+!reports/stronger_predictions.npz

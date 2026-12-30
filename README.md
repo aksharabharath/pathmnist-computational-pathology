@@ -85,7 +85,7 @@ The validation scores jumped a lot, but the test scores only improved a little. 
 
 ## Calibration and error analysis
 
-Accuracy does not tell me whether the model's confidence is honest. A model is calibrated if, when it says it is 80% sure, it is right about 80% of the time. I used the saved validation and test probabilities from the stronger CNN (best epoch 2) to check this. The notebook is `notebooks/04_calibration_and_errors.ipynb` and the plots are `figures/04_reliability_curves.png`, `figures/04_confidence_histogram.png`, and `figures/04_per_class_error.png`.
+Accuracy does not tell me whether the model's confidence is honest. A model is calibrated if, when it says it is 80% sure, it is right about 80% of the time. I used the saved validation and test probabilities from the stronger CNN (best epoch 2) to check this. The notebook is `notebooks/04_calibration_and_errors.ipynb`, the saved probabilities are in `reports/stronger_predictions.npz`, and the plots are `figures/04_reliability_curves.png`, `figures/04_confidence_histogram.png`, and `figures/04_per_class_error.png`.
 
 - Validation: accuracy 84.5%, mean confidence 85.7%, ECE 0.015, Brier score 0.223. On validation the model is well calibrated.
 - Test: accuracy 74.4%, mean confidence 85.6%, ECE 0.113, Brier score 0.396. On test the model is overconfident by about 11 points on average.
@@ -122,7 +122,7 @@ I only tested one trained model and a few simple synthetic changes, one at a tim
 
 ## Final summary
 
-I wrote the full project up in [`reports/final_report.md`](reports/final_report.md). The short version: my best test macro F1 was 0.694 (stronger CNN, best epoch 2), only a little better than the 0.671 baseline, and its 74.4% test accuracy was 0.2 points below the baseline's 74.6%. The stronger model looked much better on validation (84.5%) than on test (74.4%), was overconfident on test (ECE 0.113), and got worse on all 18 corrupted conditions in the robustness tests. So it is a useful first step, not something to trust on images that look different from training. The report also lists what is still missing: AUROC, temperature scaling, hue/stain shifts, and repeated runs with more seeds.
+I wrote the full project up in [`reports/final_report.md`](reports/final_report.md), with a short presentation guide in [`reports/walkthrough_script.md`](reports/walkthrough_script.md). The short version: my best test macro F1 was 0.694 (stronger CNN, best epoch 2), only a little better than the 0.671 baseline, and its 74.4% test accuracy was 0.2 points below the baseline's 74.6%. The stronger model looked much better on validation (84.5%) than on test (74.4%), was overconfident on test (ECE 0.113), and got worse on all 18 corrupted conditions in the robustness tests. So it is a useful first step, not something to trust on images that look different from training. The report also lists what is still missing: AUROC, temperature scaling, hue/stain shifts, and repeated runs with more seeds.
 
 ## Repository layout
 
@@ -151,6 +151,7 @@ python scripts/download_pathmnist.py
 python src/train_baseline.py --epochs 5
 python src/train_augmented.py --epochs 5
 python src/train_stronger.py --epochs 5
+python src/gradcam_examples.py
 python src/robustness.py
 python src/plot_robustness.py
 ```

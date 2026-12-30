@@ -2,7 +2,7 @@
 
 **Akshara Bharath** · December 29, 2026
 
-This is the final report for my first computational-pathology project. It pulls together the baseline CNN, the augmentation experiment, the stronger CNN, the calibration and error analysis, the Grad-CAM examples, and the robustness tests. All numbers come from the saved files in this `reports/` folder and match the README and notebooks.
+This is the final report for my first computational-pathology project. It pulls together the baseline CNN, the augmentation experiment, the stronger CNN, the calibration and error analysis, the Grad-CAM examples, and the robustness tests. All result numbers come from the saved files in this `reports/` folder and match the README and notebooks; the dataset counts come from the raw file.
 
 ## Short version
 
