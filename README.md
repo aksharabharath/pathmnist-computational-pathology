@@ -39,7 +39,7 @@ I am using **PathMNIST** from MedMNIST. It contains 28 x 28 color images of colo
 - [x] Slightly stronger model
 - [x] Calibration and error analysis
 - [x] Grad-CAM examples
-- [ ] Robustness tests
+- [x] Robustness tests
 - [ ] Final report
 
 ## What I have found so far
@@ -105,6 +105,21 @@ I used Grad-CAM to see which parts of a test patch pushed the stronger CNN towar
 
 This is only ten hand-picked examples, so I cannot use them to prove why the model fails on `mucus` or `normal colon mucosa`. Next I want to test the model on blurry, noisy, and color-shifted images.
 
+## Robustness tests
+
+I tested how the stronger CNN handles test images that are blurry, noisy, brighter or darker, or have different contrast. I did not train anything new: I loaded the same checkpoint (best epoch 2) and scored it on the clean test set and on corrupted copies of the same 7,180 test images. The code is in `src/robustness.py`, the saved numbers are in `reports/robustness_metrics.json`, the figure is `figures/06_robustness.png` (drawn by `src/plot_robustness.py`), and the notebook is `notebooks/06_robustness.ipynb`.
+
+- Clean test set: accuracy 74.4%, macro F1 0.694. This matches `reports/stronger_metrics.json` exactly.
+- All 18 corrupted conditions were worse than clean on both accuracy and macro F1. Even the mildest change in each group (blur radius 0.5 px, noise std 0.02, brightness x0.9, contrast x1.1) cost about 8 to 18 accuracy points and 0.08 to 0.25 macro F1.
+- Gaussian blur: accuracy fell to 56.7% at radius 0.5 px, 40.5% at radius 1.0 px, and 29.1% at radius 2.0 px (macro F1 0.447, 0.285, and 0.193).
+- Gaussian noise was the worst. Accuracy was 60.0% at std 0.02 (about 5 grey levels out of 255), then collapsed to 12.2% at std 0.05 and 8.4% at std 0.10 (macro F1 0.090 and 0.029), at or below random guessing (11.1%). Three other random seeds gave almost the same numbers.
+- Brightness: darker images gave 60.4% (x0.9), 40.9% (x0.75), and 32.9% (x0.5); brighter images were worse, with 37.7% (x1.1), 19.6% (x1.25), and 14.3% (x1.5).
+- Contrast: lower contrast gave 65.3% (x0.9), 52.0% (x0.75), and 29.2% (x0.5); higher contrast gave 66.5% (x1.1, the best corrupted result), 45.4% (x1.25), and 24.5% (x1.5).
+- The model stayed confident while it was wrong: mean confidence was between 67.9% and 92.7% in every condition. On blur radius 2.0 it was 92.7% confident with 29.1% accuracy.
+- When the images were corrupted, the model pushed most patches into a few "easy" classes: `background` and `adipose` for blurry, darker, or washed-out images, and `debris` and `smooth muscle` for noisy or brighter images. Classes like `lymphocytes`, `normal colon mucosa`, and `colorectal adenocarcinoma epithelium` were often abandoned completely (F1 0), which is why macro F1 usually fell more than accuracy.
+
+I only tested one trained model and a few simple synthetic changes, one at a time. I did not test hue or stain color shifts yet, and I did not retrain with corrupted images, so this shows how fragile the current model is, not how to fix it. Next I would train with random blur, noise, brightness, and contrast changes and compare the baseline and augmented CNNs on the same tests.
+
 ## Repository layout
 
 ```text
@@ -132,6 +147,8 @@ python scripts/download_pathmnist.py
 python src/train_baseline.py --epochs 5
 python src/train_augmented.py --epochs 5
 python src/train_stronger.py --epochs 5
+python src/robustness.py
+python src/plot_robustness.py
 ```
 
 ## Limitations
